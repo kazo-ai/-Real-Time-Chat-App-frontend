@@ -1,73 +1,30 @@
-# React + TypeScript + Vite
+# Relay | Real-time Chat
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A redesigned, responsive WebSocket room chat by Aindrayan Mitra (Kazo). Create a room, share an invite link, and exchange live messages with room participants.
 
-Currently, two official plugins are available:
+## Features
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+- Original WebGL portrait-inspired 3D avatar, with a pointer-controlled head rig, glasses and facial details modeled in geometry. The reference photograph is not included in the repository. This is a stylized likeness, not a photogrammetric reconstruction.
+- Cinematic entry transitions with a restrained motion system, responsive layout, reduced-motion media query and CSS fallback if WebGL is unavailable.
+- Real room creation/joining using the existing backend protocol, live participant count, message history, room invites, connection states, reconnect and leave.
+- Browser-local display name and room code. Chat rooms are temporary; the server may sleep and need time to wake up. Not end-to-end encrypted. Avoid sensitive messages.
 
-## React Compiler
+## Development
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
-
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+```bash
+npm ci
+npm run dev
+npm run build
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+Set `VITE_WS_URL` to a compatible WebSocket server for local development. The default is the existing Render-hosted chat backend. The frontend uses React, TypeScript, Vite and Three.js; no paid assets or tracking services.
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+The unchanged backend's events are `join` and `message` from the client, and `joined`, `history`, `room-info`, and `message` from the server.
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+## Design methodology
+
+IshanX One-Take (#4): an animated entry and controlled scene continuity, adapted for a functional messaging app.
+Depth-Charge (#5): an original real-time 3D hero with independent geometry and responsive/fallback behavior.
+Read-the-Whole-Thing (#2): audited the existing frontend and server event contracts before changing the interface.
+
+[Source](https://github.com/kazo-ai/-Real-Time-Chat-App-frontend)
