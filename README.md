@@ -1,30 +1,74 @@
-# Relay | Real-time Chat
+<div align="center">
+  <h1>Relay — Real-time Chat</h1>
+  <p><strong>Good chats begin here.</strong></p>
+  <p>A lightweight WebSocket chat experience with temporary rooms and a real, pointer-responsive 3D avatar.</p>
+  <p><a href="https://real-time-chat-app-frontend-one.vercel.app/"><strong>Launch Relay ↗</strong></a> · <a href="https://github.com/kazo-ai/Real-Time-Chat-Application-backend">WebSocket server</a></p>
+</div>
 
-A redesigned, responsive WebSocket room chat by Aindrayan Mitra (Kazo). Create a room, share an invite link, and exchange live messages with room participants.
+![Relay's live landing interface featuring the stylized 3D avatar and join form](docs/relay-desktop.jpg)
 
-## Features
+## Experience
 
-- Original WebGL portrait-inspired 3D avatar, with a pointer-controlled head rig, glasses and facial details modeled in geometry. The reference photograph is not included in the repository. This is a stylized likeness, not a photogrammetric reconstruction.
-- Cinematic entry transitions with a restrained motion system, responsive layout, reduced-motion media query and CSS fallback if WebGL is unavailable.
-- Real room creation/joining using the existing backend protocol, live participant count, message history, room invites, connection states, reconnect and leave.
-- Browser-local display name and room code. Chat rooms are temporary; the server may sleep and need time to wake up. Not end-to-end encrypted. Avoid sensitive messages.
+- **Instant rooms:** enter a display name, create a room or join one using its code.
+- **Invite links:** share a room with another participant, without creating an account.
+- **Real-time chat:** receive room messages, participant counts and available in-memory history over a WebSocket connection.
+- **Connection feedback:** connection state, reconnection controls and a leave-room action.
+- **Interactive 3D:** an original geometry-based avatar, modeled as a stylized likeness, with pointer-driven head motion, glasses, expressive details and orbiting chat elements.
+- **Thoughtful motion:** responsive layouts, reduced-motion treatment and a fallback for devices without WebGL.
 
-## Development
+## How it works
 
-```bash
-npm ci
-npm run dev
-npm run build
+```mermaid
+flowchart LR
+  A[Browser A] <-->|WebSocket| S[Node.js + ws]
+  B[Browser B] <-->|WebSocket| S
+  S --- R[In-memory rooms and messages]
 ```
 
-Set `VITE_WS_URL` to a compatible WebSocket server for local development. The default is the existing Render-hosted chat backend. The frontend uses React, TypeScript, Vite and Three.js; no paid assets or tracking services.
+The frontend uses React, TypeScript, Vite, Tailwind CSS and Three.js. The server uses Node.js, TypeScript and `ws`. Vercel hosts the frontend and Render hosts the WebSocket server. [Server source and protocol documentation](https://github.com/kazo-ai/Real-Time-Chat-Application-backend).
 
-The unchanged backend's events are `join` and `message` from the client, and `joined`, `history`, `room-info`, and `message` from the server.
+## Try it locally
 
-## Design methodology
+```bash
+git clone https://github.com/kazo-ai/-Real-Time-Chat-App-frontend.git
+cd -- -Real-Time-Chat-App-frontend
+npm ci
+npm run dev
+```
 
-IshanX One-Take (#4): an animated entry and controlled scene continuity, adapted for a functional messaging app.
-Depth-Charge (#5): an original real-time 3D hero with independent geometry and responsive/fallback behavior.
-Read-the-Whole-Thing (#2): audited the existing frontend and server event contracts before changing the interface.
+Open the URL printed by Vite. The frontend uses the live Render server by default. To run everything locally, start the server following its README and create `.env.local` in the frontend:
 
-[Source](https://github.com/kazo-ai/-Real-Time-Chat-App-frontend)
+```dotenv
+VITE_WS_URL=ws://localhost:10000
+```
+
+```bash
+npm run build   # TypeScript check + production build
+npm run lint    # ESLint
+npm run preview # Preview the production build
+```
+
+## Project structure
+
+```text
+src/
+  App.tsx                      Application entry component
+  components/room.tsx         Room entrance and invitation flow
+  components/chat.tsx         WebSocket lifecycle and chat
+  components/AvatarScene.tsx  3D scene mounting / fallback
+  components/scene.js         Original avatar geometry and animation
+  App.css, index.css          Responsive styling and motion
+public/                       Fonts and static assets
+docs/                         Interface preview
+```
+
+## Design & implementation
+
+The redesign uses the IshanX One-Take (#4), Depth-Charge (#5) and Read-the-Whole-Thing (#2) principles: purposeful entry motion, a custom original real-time 3D scene and compatibility with the existing WebSocket contract. The portrait reference is not included in this repository; the avatar is geometry-based rather than a scanned reconstruction.
+
+## Project limitations
+
+This is an educational temporary-room messenger, not a secure private communications product. Rooms and history are held in memory and can disappear when everyone leaves or the server restarts. The server may take time to wake up. There is no end-to-end encryption or strong identity/access control; avoid sharing sensitive information.
+
+---
+Built by [Aindrayan Mitra (Kazo)](https://github.com/kazo-ai).
