@@ -5,7 +5,11 @@
   <p><a href="https://real-time-chat-app-frontend-one.vercel.app/"><strong>Launch Relay ↗</strong></a> · <a href="https://github.com/kazo-ai/Real-Time-Chat-Application-backend">WebSocket server</a></p>
 </div>
 
-![Relay's live landing interface featuring the stylized 3D avatar and join form](docs/relay-desktop.jpg)
+## Highlight reel
+
+[![Relay animated highlight reel: live 3D avatar and connected WebSocket chat](https://raw.githubusercontent.com/kazo-ai/kazo-portfolio/84105c6b3f425b20de136b0d873b334148f39bde/docs/reels/relay-highlight.gif)](https://real-time-chat-app-frontend-one.vercel.app/)
+
+*10.5-second loop of the deployed interface, including a real WebSocket connection in a temporary demo room. The message is fictional and the room identifier is excluded.* [Try Relay ↗](https://real-time-chat-app-frontend-one.vercel.app/)
 
 ## Experience
 
